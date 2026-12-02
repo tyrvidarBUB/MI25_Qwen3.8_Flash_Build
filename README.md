@@ -5,3 +5,5 @@ See Strata-MI25-SETUP, I'm just a broke dude, with a couple of MI25's I flashed 
 Shoutout to nerdoc & jonathanmajh for tinkering with a fork that would make this work! ref https://github.com/Niko1221/Strata/issues/4982 where I first stumbled across tinkering with it.
 
 Same model on one of the MI25s, next to the two-card run: [bench/README.md](bench/README.md). One card still lands in the mid-20s tok/s. Two cards stay around 30.
+
+you can force 1 as well if you want see the benchmarks, the drop isn't much, very usable.
