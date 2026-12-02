@@ -27,3 +27,5 @@ One card decodes at about 25–28 tok/s. Two cards decode at about 28–32 tok/s
 A 4k prompt still fits the 4096-token KV window, and that prefill rate matches the two-card run. Each 16k prompt on one card logged a KV overflow and read about 1.1 GiB from RAM. The two-card run, with 32768 cells resident, read about 83 MiB, and prefill was 355 tok/s instead of 300.
 
 An earlier two-card run the same day (`20261125T070417Z-5f930e87`, taken against an already loaded server) landed in the same band: about 240 tok/s at 4k, 356 tok/s at 16k, and 28–31 tok/s decode, also 12/12 sanity. That one is the report in the Strata benchmark PR. The folder next to this page is the later capture, because that run started the engine and kept the log, which matches how the one-card run was taken.
+<img width="640" height="432" alt="chart-bar" src="https://github.com/user-attachments/assets/ac506fb1-1ee8-4a00-9999-50d9289464ba" />
+
