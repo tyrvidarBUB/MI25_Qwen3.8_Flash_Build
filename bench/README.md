@@ -1,6 +1,20 @@
-# IQ3_S on one MI25 and on two
+# Benchmarks
 
-Same machine, same model, same standard suite. Qwen3.8-Flash-Next IQ3_S, revision `ed59f92082b1e93c0e96d60a8b11aab089b52f09`. Protocol `strata-qwen38-thinking-v1-draft.1`. Engine 0.1.59.1, gfx900 source build, commit `94517b9ab9e7984fc9cdc24df8f33114009ad010`. Thinking on, reasoning effort xhigh. MTP spec 4, int8 KV, ple-io ram, conversation cache off. Both runs started a fresh engine. Sanity checks were 12 of 12 both times. Optional concurrency was not run.
+## This machine, 2026-12-05
+
+The CPU is now a Xeon E5-2697 v4, 18 cores / 36 threads, 2.30 GHz base, 3.6 GHz max, AVX2, no AVX-512. It replaces the Xeon E5-2690 v3, 12 cores / 24 threads, 2.60 GHz base, 3.5 GHz max, which was in the machine for the IQ3_S reports below. An AMD Instinct MI50 32 GB (gfx906, 225 W cap, 32 GB CPU-visible BAR) was added. The two flashed Instinct MI25s (gfx900, 16 GB, 170 W cap, 256 MB BAR) and the Quadro P2000 display card remain. RAM is the same 8×16 GB ECC DDR4, about 126 GB. There is no XGMI link. The MI50 shares one PLX PEX 8747 Gen3 x16 uplink with one MI25. The other MI25 shares the second uplink with the Quadro. PCI addresses in the 2026-11-25 and 2026-12-02 folders are the previous slot map.
+
+| Report | Model | Card | What was measured |
+| --- | --- | --- | --- |
+| [2026-12-06-standard-1x-mi50-ud-iq4_xs-752bfc43](2026-12-06-standard-1x-mi50-ud-iq4_xs-752bfc43/) | Qwen3.8-Flash-Next UD-IQ4_XS | one MI50, HIP 0, PCI 0000:10:00.0 | Standard suite, engine started the run. Decode about 52–56 tok/s. Prefill about 632 tok/s at 4k and 782 tok/s at 16k. Sanity 12 of 12. |
+| [2026-12-06-gpt-oss-20b-mxfp4-mi25](2026-12-06-gpt-oss-20b-mxfp4-mi25/) | gpt-oss-20b MXFP4 | one MI25, Vulkan1, PCI 0000:08:00.0 | Same performance prompts, three rounds, llama.cpp. Decode about 66–73 tok/s. |
+| [2026-12-06-gemma4-e4b-q8_0-mi25](2026-12-06-gemma4-e4b-q8_0-mi25/) | Gemma 4 E4B Q8_0, F16 vision projector loaded | one MI25, Vulkan2, PCI 0000:0d:00.0 | Same performance prompts, three rounds, llama.cpp. Decode about 33–39 tok/s. Text only. |
+
+The MI50 report is protocol `strata-qwen38-thinking-v1-draft.1` (thinking on, reasoning effort xhigh). The gpt-oss and Gemma reports use those prompt texts and the 512-token cap, with each server's own reasoning setting and temperature 0. They are speed cards. They are not that protocol, and they do not include the 12 sanity checks. Prompt token counts differ because each model has its own tokenizer.
+
+## IQ3_S on one MI25 and on two
+
+Same machine as each other, same model, same standard suite. These two folders predate the E5-2697 v4 and the MI50. Qwen3.8-Flash-Next IQ3_S, revision `ed59f92082b1e93c0e96d60a8b11aab089b52f09`. Protocol `strata-qwen38-thinking-v1-draft.1`. Engine 0.1.59.1, gfx900 source build, commit `94517b9ab9e7984fc9cdc24df8f33114009ad010`. Thinking on, reasoning effort xhigh. MTP spec 4, int8 KV, ple-io ram, conversation cache off. Both runs started a fresh engine. Sanity checks were 12 of 12 both times. Optional concurrency was not run.
 
 The cards are flashed Instinct MI25s (Radeon Pro WX 9100, Vega 10, gfx900, 16 GB, 170 W cap). The Quadro P2000 only drives the display. `results.json` still names that Quadro, because the benchmark probe checks `nvidia-smi` first and the MI25 product-name files are empty. The README in each folder names the card that actually ran the model.
 

@@ -6,4 +6,6 @@ Shoutout to nerdoc & jonathanmajh for tinkering with a fork that would make this
 
 Same model on one of the MI25s, next to the two-card run: [bench/README.md](bench/README.md). One card still lands in the mid-20s tok/s. Two cards stay around 30.
 
+On 2026-12-05 the CPU became a Xeon E5-2697 v4 (18 cores / 36 threads; the earlier reports used an E5-2690 v3, 12 cores / 24 threads) and an Instinct MI50 32 GB was added. The new MI50 UD-IQ4_XS standard run, plus llama.cpp rounds for gpt-oss-20b and Gemma 4 E4B, are in that same bench folder.
+
 you can force 1 as well if you want see the benchmarks, the drop isn't much, very usable.
