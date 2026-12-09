@@ -12,6 +12,10 @@ The CPU is now a Xeon E5-2697 v4, 18 cores / 36 threads, 2.30 GHz base, 3.6 GHz 
 
 The MI50 report is protocol `strata-qwen38-thinking-v1-draft.1` (thinking on, reasoning effort xhigh). The gpt-oss and Gemma reports use those prompt texts and the 512-token cap, with each server's own reasoning setting and temperature 0. They are speed cards. They are not that protocol, and they do not include the 12 sanity checks. Prompt token counts differ because each model has its own tokenizer.
 
+## Qwen4 on both MI25s, 2026-12-08
+
+[2026-12-08-mi-scream-qwen4-ud-q4-k-xl](2026-12-08-mi-scream-qwen4-ud-q4-k-xl/) is [mi-scream](https://github.com/ken2425pm/mi-scream) `bench.py` on Qwen4-35B-A3B UD-Q4_K_XL, both MI25s, gfx900, 170 W cap. One fresh load. Fresh writing 80.74 tok/s. A 38844-token read at 1313.5 tok/s, then 200 tokens at 76.4 tok/s. File edits at 153.6 and 163.0 tok/s, where lookup drafts hit. The image test was not run. The script's `ours` column is a 2× P100 Flash-Next reference, not this model.
+
 ## IQ3_S on one MI25 and on two
 
 Same machine as each other, same model, same standard suite. These two folders predate the E5-2697 v4 and the MI50. Qwen3.8-Flash-Next IQ3_S, revision `ed59f92082b1e93c0e96d60a8b11aab089b52f09`. Protocol `strata-qwen38-thinking-v1-draft.1`. Engine 0.1.59.1, gfx900 source build, commit `94517b9ab9e7984fc9cdc24df8f33114009ad010`. Thinking on, reasoning effort xhigh. MTP spec 4, int8 KV, ple-io ram, conversation cache off. Both runs started a fresh engine. Sanity checks were 12 of 12 both times. Optional concurrency was not run.

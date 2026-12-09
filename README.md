@@ -8,4 +8,6 @@ Same model on one of the MI25s, next to the two-card run: [bench/README.md](benc
 
 On 2026-12-05 the CPU became a Xeon E5-2697 v4 (18 cores / 36 threads; the earlier reports used an E5-2690 v3, 12 cores / 24 threads) and an Instinct MI50 32 GB was added. The new MI50 UD-IQ4_XS standard run, plus llama.cpp rounds for gpt-oss-20b and Gemma 4 E4B, are in that same bench folder.
 
+On 2026-12-08 the two MI25s ran Qwen4-35B-A3B UD-Q4_K_XL with mi-scream. Fresh writing was 80.7 tok/s and a 38844-token read was 1314 tok/s, at the cards' 170 W cap. The report is [bench/2026-12-08-mi-scream-qwen4-ud-q4-k-xl](bench/2026-12-08-mi-scream-qwen4-ud-q4-k-xl/).
+
 you can force 1 as well if you want see the benchmarks, the drop isn't much, very usable.
